@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-chsh"
+tier = 2
+stability = "stable"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "chsh(1)-compatible login shell changer"
+upstream = []
+
+[contract]
+provides = ["chsh"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "Maintained"
