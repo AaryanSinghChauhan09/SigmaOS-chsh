@@ -31,3 +31,7 @@ cargo fmt --check
   "Login Shell" prompt, valid_field checks, and the pwio /etc/passwd
   update (passwd.PID->passwd.lock hardlink protocol, passwd- backup,
   passwd+ atomic rename, lckpwdf).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-chsh-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
