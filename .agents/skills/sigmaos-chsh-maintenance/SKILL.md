@@ -1,6 +1,6 @@
 ---
 name: sigmaos-chsh-maintenance
-description: Maintain SigmaOS-chsh (system): chsh(1)-compatible login shell changer
+description: "Maintain SigmaOS-chsh (system): chsh(1)-compatible login shell changer"
 ---
 
 # SigmaOS-chsh Maintenance & Parity Skill
