@@ -8,15 +8,17 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-chsh
 - **Description:** chsh(1)-compatible login shell changer
-- **Implementation:** Rust crate — `src/lib.rs` + `src/main.rs`
+- **Implementation:** Rust crate — 2 source file(s), ~1232 LOC
 - **Language:** rust · **Maturity:** Implemented
-- **Tests:** `tests/` present · **CI workflows:** `component-ci.yml`
-- **Working tree:** clean (pending first commit)
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** docs: add Debian-edition readiness section to STATUS.md (2026-12-20)
+- **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-chsh.git
-- **Registry:** pending (repo creation rate-limited)
+- **Unpushed commits:** 0
+- **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** chsh
 - **Depends on:** —
@@ -29,11 +31,19 @@ Fleet-wide rules (apply to every change in this repo):
 
 - SigmaOS-native code and docs only — no upstream project references;
   GPL-3.0-or-later; SigmaOS identity.
-- `unsafe` confined to FFI blocks (getpwnam_r/getpwuid_r, usershell,
-  lckpwdf, PAM, chroot/setuid).
+- `#![forbid(unsafe_code)]` at crate root (kernel/MM/driver modules excepted).
 - NO DEMO & NO STUB — real working code only; every change must build and
-  pass tests (AAA pattern).
-- Fail-fast errors; secure defaults; least privilege.
-- Single `main` branch per repository.
-- Keep `COMPONENT.toml`, `README.md`, `STATUS.md`, and `tools-sigmaos.sh`
-  up to date.
+  pass tests before commit.
+- AAA test pattern; run `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt` (or the repo's equivalent
+  gates) before committing.
+- Keep `COMPONENT.toml`, `README.md` (`## See Also`), `tools-sigmaos.sh`,
+  and `AGENTS.md` truthful and current.
+- Single `main` branch; feature branches only for work needing tests.
+- Never commit secrets/keys/tokens — env vars or a secret manager only.
+- Component docs live in the GitHub Wiki; this file is generated status,
+  not prose documentation.
+- SigmaOS ships Arch-derived and Debian-derived (trixie) tracks. For
+  Debian-edition work follow the readiness gates in `STATUS.md`
+  (§4.1/§4.1a): d-i preseed parity, `--dry-run`-first destructive ops,
+  lintian/piuparts gates, signed `InRelease`, snapshot pinning.
