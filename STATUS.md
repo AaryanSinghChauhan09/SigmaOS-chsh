@@ -18,7 +18,7 @@
 
 ## Contract
 
-- Provides:  chsh
+- Provides:  `chsh`
 - Depends on:
 - Interconnect hook: `tools-sigmaos.sh`
 
