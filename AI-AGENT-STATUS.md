@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-chsh
 - **Description:** chsh(1)-compatible login shell changer
-- **Implementation:** Rust crate — 2 source file(s), ~1232 LOC
+- **Implementation:** Rust — 4 source file(s), ~1376 LOC + 1 shell script(s), ~4 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: add Debian-edition readiness section to STATUS.md (2026-12-20)
+- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
