@@ -2,6 +2,6 @@
 
 ## Unreleased
 
-- Initial implementation: faithful port of shadow chsh — root-flag
-  pre-scan, getopt_long, passwd lookup, restricted-shell rules, PAM
-  auth, interactive prompt, pwio /etc/passwd update.
+### Added
+
+- chsh(1)-compatible login shell changer (2026-12-15, `fd47fb7`)
