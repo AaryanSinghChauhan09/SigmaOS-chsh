@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS chsh — change your login shell"
+description = "chsh(1)-compatible login shell changer"
 license = "GPL-3.0-or-later"
 publish = false
 
