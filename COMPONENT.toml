@@ -8,7 +8,7 @@ description = "chsh(1)-compatible login shell changer"
 upstream = []
 
 [contract]
-provides = ["chsh"]
+provides = ["chsh", "sigmaos-chsh"]
 depends_on = []
 
 [maturity]
