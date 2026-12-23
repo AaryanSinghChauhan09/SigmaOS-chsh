@@ -13,7 +13,7 @@
 - Verification gates: `cargo build`, `cargo test`, `cargo clippy --all-targets -- -D warnings`, `cargo fmt --check`.
 - Tests: 15 AAA-pattern integration tests under `tests/`.
 - Differential verification: byte-identical stdout/stderr/exit status vs shadow `chsh` 4.13 across the full option/error surface (`-h/--help`, `-R/--root` variants, `-s/--shell`, getopt diagnostics, ambiguous/abbreviated long options, missing args, multi-operand usage errors), user-lookup failures, non-root "You may not change" denials, and the PAM authentication path (identical `Password:` prompt + `PAM: Authentication failure`).
-- Faithful port of shadow `chsh.c` + `lib/commonio.c` pwio: env sanitization, `-R` chroot pre-scan (incl. the `-Rfoo` attached-arg quirk), permuting getopt, `getlogin`/`getpwuid` self lookup, `/etc/shells` restricted-shell check, PAM `chsh` service auth, interactive `Login Shell` prompt, `valid_field`, and the passwd lock/backup/rename update.
+- SigmaOS-native `chsh` + `commonio` pwio: env sanitization, `-R` chroot pre-scan (incl. the `-Rfoo` attached-arg quirk), permuting getopt, `getlogin`/`getpwuid` self lookup, `/etc/shells` restricted-shell check, PAM `chsh` service auth, interactive `Login Shell` prompt, `valid_field`, and the passwd lock/backup/rename update.
 - Known limitation: the post-PAM `/etc/passwd` write path requires the binary to be setuid-root (like the reference); unprivileged runs stop at `setuid(0)` with "Cannot change ID to root." exactly like a non-setuid reference build.
 
 ## Contract
